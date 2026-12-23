@@ -28,11 +28,11 @@ with the Greeks.
 
 The seller's daily P&L follows from Ito's lemma:
 
-$$\text{P\&L} \approx \tfrac12\,\Gamma S^2\left(\sigma_{\text{impl}}^2\,dt - \left(\tfrac{dS}{S}\right)^2\right) - \text{vega}\,d\sigma_{\text{impl}}$$
+$$\text{PnL} \approx \tfrac12\,\Gamma S^2\left(\sigma_{\text{impl}}^2\,dt - \left(\tfrac{dS}{S}\right)^2\right) - \text{vega}\,d\sigma_{\text{impl}}$$
 
 The seller collects a "rent" (theta) and pays for every move squared (gamma).
 
-| Version (2012-2020, $1M) | Ann. return | Sharpe | Max drawdown |
+| Version (2012-2020, USD 1M) | Ann. return | Sharpe | Max drawdown |
 |---|---|---|---|
 | V0: sell monthly, exit 7 days before expiry | 1.08% | -0.14 | 10.6% |
 | V1: sell only if a GARCH(1,1) forecast is below implied by 2x the spread | 0.53% | -0.29 | 12.2% |
@@ -40,8 +40,8 @@ The seller collects a "rent" (theta) and pays for every move squared (gamma).
 
 Sharpe as reported by QuantConnect; with the Fama-French daily risk-free rate it is about 0.15 for V0 and V2.
 
-**P&L attribution of V0:** theta +$1.74M, gamma -$1.41M, vega -$0.16M, delta ≈ 0.
-Gross P&L ≈ +$265k, of which **≈ 59% was paid away in option bid-ask spreads**.
+**P&L attribution of V0:** theta +1.74M USD, gamma -1.41M USD, vega -0.16M USD, delta ≈ 0.
+Gross P&L ≈ +265k USD, of which **≈ 59% was paid away in option bid-ask spreads**.
 
 **Findings**
 - The premium is real: implied variance exceeded realised variance by about 24%
@@ -76,7 +76,7 @@ chooses the hedge every day from
 
 and is trained to minimise the **CVaR 95** (mean loss of the worst 5% of months) of
 
-$$\text{P\&L} = \text{premium} - |S_T - K| + \sum_k \delta_k (S_{k+1}-S_k) - c\sum_k |\delta_k - \delta_{k-1}|\,S_k$$
+$$\text{PnL} = \text{premium} - |S_T - K| + \sum_k \delta_k (S_{k+1}-S_k) - c\sum_k |\delta_k - \delta_{k-1}|\,S_k$$
 
 following Buehler, Gonon, Teichmann & Wood (2019), *Deep hedging*.
 

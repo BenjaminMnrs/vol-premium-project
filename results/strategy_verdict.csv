@@ -1,0 +1,6 @@
+filter,kept
+HAR,True
+HAR-X,False
+GARCH,True
+Boosting,False
+Network,False
